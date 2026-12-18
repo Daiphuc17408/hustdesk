@@ -1,18 +1,32 @@
 # HustDesk
 
-Ứng dụng Linux Desktop tối giản viết bằng **Rust + Tauri 2**: mở trực tiếp `https://chat.zalo.me` với tên **HustDesk**, logo riêng, profile lưu phiên cố định và allowlist điều hướng HTTPS (không cấp quyền IPC cho web bên ngoài).
+A minimal, lightweight Linux desktop client built with **Rust** and **Tauri 2** (`webkit2gtk-4.1`) for accessing the official Zalo Web session on Ubuntu.
 
-> Dự án độc lập, không liên kết hay được tài trợ bởi VNG Corporation / Zalo.
+> **Disclaimer:** HustDesk is an independent open-source project and is not affiliated with, endorsed by, or sponsored by VNG Corporation or Zalo.
 
-## Chạy trên Ubuntu
+## Features
 
-```bash
-npm install
-npm run tauri dev
-```
+- Opens `[https://chat.zalo.me](https://chat.zalo.me)` directly in a standalone desktop window with minimal RAM/CPU overhead.
+- Persistent WebView profile stored under `app_data_dir/profile` so QR logins remain intact across restarts.
+- HTTPS domain allowlist enforced in `on_navigation` (including `about:blank` and official Zalo auth/CDN domains).
+- Zero Tauri IPC permissions exposed to external web content via least-privilege `capabilities/default.json`.
+- Custom HustDesk squircle icon set (`32x32`, `128x128`, `128x128@2x`, `512x512`) explicitly bound to the main window.
+- Preconfigured Linux packaging for `.deb` and `.AppImage`.
 
-## Đóng gói `.deb` và `.AppImage`
+## Ubuntu Prerequisites (22.04 / 24.04)
 
-```bash
-npm run tauri build
-```
+    sudo apt update && sudo apt install -y \
+      libwebkit2gtk-4.1-dev build-essential curl wget file \
+      libxdo-dev libssl-dev libayatana-appindicator3-dev \
+      librsvg2-dev pkg-config
+
+## Development & Packaging
+
+    npm install
+    npm run tauri dev
+
+To build `.deb` and `.AppImage` installers:
+
+    npm run tauri build
+
+Generated bundles are placed in `src-tauri/target/release/bundle/`.
