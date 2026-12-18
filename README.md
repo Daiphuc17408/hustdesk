@@ -6,7 +6,7 @@ A minimal, lightweight Linux desktop client built with **Rust** and **Tauri 2** 
 
 ## Features
 
-- Opens `[https://chat.zalo.me](https://chat.zalo.me)` directly in a standalone desktop window with minimal RAM/CPU overhead.
+- Opens `https://chat.zalo.me` directly in a standalone desktop window with minimal RAM/CPU overhead.
 - Persistent WebView profile stored under `app_data_dir/profile` so QR logins remain intact across restarts.
 - HTTPS domain allowlist enforced in `on_navigation` (including `about:blank` and official Zalo auth/CDN domains).
 - Zero Tauri IPC permissions exposed to external web content via least-privilege `capabilities/default.json`.
@@ -20,13 +20,14 @@ A minimal, lightweight Linux desktop client built with **Rust** and **Tauri 2** 
       libxdo-dev libssl-dev libayatana-appindicator3-dev \
       librsvg2-dev pkg-config
 
-## Development & Packaging
+## Download, Build & Install
 
+    git clone https://github.com/Daiphuc17408/hustdesk.git
+    cd hustdesk
     npm install
-    npm run tauri dev
-
-To build `.deb` and `.AppImage` installers:
-
     npm run tauri build
+    sudo dpkg -i src-tauri/target/release/bundle/deb/*.deb
 
-Generated bundles are placed in `src-tauri/target/release/bundle/`.
+If you download a prebuilt `.deb` from GitHub Releases, install it directly with:
+
+    sudo dpkg -i HustDesk_*.deb
