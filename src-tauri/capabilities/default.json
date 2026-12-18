@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Zero extra IPC permissions for external web content",
+  "windows": [],
+  "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "hustdesk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal Linux Desktop client wrapper named HustDesk built with Rust and Tauri 2",
+  "scripts": {
+    "build": "echo 'No frontend bundle needed — loads external web session directly.'",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
